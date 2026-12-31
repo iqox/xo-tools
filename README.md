@@ -1,4 +1,11 @@
-# xo data renewal
+# xo-tools
+
+Tools that keep [xo](https://github.com/iqox/xo) up to date with new versions of Minecraft: Bedrock Edition.
+
+- `renew.py` takes blocks, items, creative inventory, and recipes from the official server.
+- `compare_protocol.py` lists the packets that changed between two versions and the files of xo that use them.
+
+## Renew the data
 
 The renewal tool uses Python 3.10 or later and reads packets sent to a Bedrock client.
 The current decoder targets Bedrock 1.26.71, protocol 2259.
@@ -11,7 +18,7 @@ The current decoder targets Bedrock 1.26.71, protocol 2259.
    The temporary server uses an empty flat world and accepts an offline test client.
 
    ```powershell
-   python renovar.py --server BDS --client path-to-dump.exe --xo ../xo --output renewal
+   python renew.py --server BDS --client path-to-dump.exe --xo ../xo --output renewal
    ```
 
    The temporary installation and test world go in `renewal/local-run`. Stop any
@@ -34,3 +41,15 @@ The current decoder targets Bedrock 1.26.71, protocol 2259.
 The tool uses the documented Script API and ordinary client packets. Mojang's
 server, its files, captures, logs, credentials, and generated data stay outside
 version control. The tool does not publish or install anything.
+
+## Compare two protocol versions
+
+Download two tags of [bedrock-protocol-docs](https://github.com/Mojang/bedrock-protocol-docs/releases) and pass their `json` folders:
+
+```powershell
+python compare_protocol.py old/json new/json ../xo
+```
+
+`+` is an added file, `-` a removed one, and `~` a changed one. Below them come the packets of xo that depend on each change.
+
+License: MIT. Not affiliated with Mojang or Microsoft.
