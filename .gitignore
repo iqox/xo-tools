@@ -4,7 +4,8 @@
 !/README.md
 !/blocks.js
 !/capture.py
+!/compare_protocol.py
 !/nbt.py
 !/packets.py
 !/palette.py
-!/renovar.py
+!/renew.py
